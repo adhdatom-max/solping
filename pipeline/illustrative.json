@@ -1,0 +1,53 @@
+{
+ "note": "ILLUSTRATIVE examples of what Phoenix will ask. Static file, live:false. Not engine output: no stage, no fetch times, no clocks, no numbers.",
+ "cards": [
+  {
+   "id": "example-ondo-rwa-tokenisation",
+   "schema_version": 1, "live": false, "kind": "example",
+   "question": "When tokenisation news breaks, does ONDO move differently from the wider RWA sector?",
+   "stage": null, "reached": [], "stage_rows": {},
+   "status": "Example only - not a live question",
+   "sources": [
+    {"type": "coingecko", "endpoint_type": "coins/categories (RWA sector market cap and volume)", "url": null, "fetched_at": null},
+    {"type": "coingecko", "endpoint_type": "coins/markets (ONDO price and volume)", "url": null, "fetched_at": null}
+   ],
+   "evidence": ["Would compare ONDO's price and volume with the RWA sector figures from CoinGecko's category data."],
+   "baseline": {"kind": "example", "text": "Would compare against the RWA sector as a whole"},
+   "horizon": {"hours": [], "start": null},
+   "answer": {"state": "example", "text": "Example only - nothing measured", "horizon_h": null, "return_pct": null, "vs_btc_pp": null},
+   "source_tables": [], "updated_at": null
+  },
+  {
+   "id": "example-defensive-rotation",
+   "schema_version": 1, "live": false, "kind": "example",
+   "question": "After a monetary policy decision, does money rotate defensively into BTC, tokenised gold (PAXG, XAUT) or stablecoins?",
+   "stage": null, "reached": [], "stage_rows": {},
+   "status": "Example only - not a live question",
+   "sources": [
+    {"type": "coingecko", "endpoint_type": "coins/markets (BTC, PAXG, XAUT prices)", "url": null, "fetched_at": null},
+    {"type": "coingecko", "endpoint_type": "coins/categories (stablecoin market caps)", "url": null, "fetched_at": null}
+   ],
+   "evidence": ["Would look at BTC, PAXG and XAUT prices next to stablecoin market caps after the decision."],
+   "baseline": {"kind": "example", "text": "Would compare against each asset's own prior window"},
+   "horizon": {"hours": [], "start": null},
+   "answer": {"state": "example", "text": "Example only - nothing measured", "horizon_h": null, "return_pct": null, "vs_btc_pp": null},
+   "source_tables": [], "updated_at": null
+  },
+  {
+   "id": "example-etf-solana-liquidity",
+   "schema_version": 1, "live": false, "kind": "example",
+   "question": "Does ETF news show up in Solana pool liquidity and activity before it shows up in price?",
+   "stage": null, "reached": [], "stage_rows": {},
+   "status": "Example only - not a live question",
+   "sources": [
+    {"type": "geckoterminal_pool", "pool": "Solana DEX pools (onchain/networks/solana/tokens/{mint}/pools)", "url": null, "fetched_at": null},
+    {"type": "coingecko", "endpoint_type": "onchain/networks/solana/trending_pools (pool activity)", "url": null, "fetched_at": null}
+   ],
+   "evidence": ["Would watch pool liquidity and trading activity on Solana DEX pools, then compare the timing with price."],
+   "baseline": {"kind": "example", "text": "Would compare against the pools' own prior liquidity and activity"},
+   "horizon": {"hours": [], "start": null},
+   "answer": {"state": "example", "text": "Example only - nothing measured", "horizon_h": null, "return_pct": null, "vs_btc_pp": null},
+   "source_tables": [], "updated_at": null
+  }
+ ]
+}
