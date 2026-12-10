@@ -1,0 +1,98 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Inside Phoenix · Sol Ping</title>
+<style>
+:root{--bg:#100d1d;--card:#1c172b;--line:#3b3051;--txt:#eee9fa;--mute:#bcb4d0;--green:#63e5ae;--amber:#f2c46d;--violet:#a58bff;--red:#ff8a8a}
+*{box-sizing:border-box}body{background:var(--bg);color:var(--txt);font:16px/1.45 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;margin:0}
+main{max-width:1180px;margin:auto;padding:24px}a{color:#70e6b4}small,.mute{color:var(--mute)}
+header{border-bottom:1px solid #44375b;padding-bottom:16px;margin-bottom:18px}header nav{display:flex;gap:16px;flex-wrap:wrap;font-size:14px}
+h1{font-size:clamp(30px,5.5vw,56px);margin:6px 0}h2{font-size:22px;margin:30px 0 8px}h3{font-size:17px;margin:0}
+.kicker{letter-spacing:.12em;font-size:12px;color:var(--mute)}
+.notice{background:#241b36;border:1px solid #6c568e;border-radius:12px;padding:12px 14px;margin:12px 0}
+.notice strong{color:var(--amber)}
+/* ---------- brain */
+.brain{position:relative}.group-h{display:flex;align-items:center;gap:10px;margin:22px 0 8px}
+.group-h .count,#tokcount{font-size:13px;color:var(--mute);font-weight:400}
+.qcard{position:relative;background:var(--card);border:1px solid var(--line);border-radius:16px;margin:12px 0;padding:14px 14px 14px 46px;overflow:hidden}
+.qcard.example{background:repeating-linear-gradient(135deg,#17131f 0 12px,#1a1524 12px 24px);border:1px dashed #7a6a95}
+.qcard .node{position:absolute;left:14px;top:18px;width:16px;height:16px;border-radius:50%;background:var(--green);box-shadow:0 0 0 0 #63e5ae88;animation:pulse 2.6s ease-out infinite}
+.qcard.example .node{background:#7a6a95;animation:none;box-shadow:none}
+.qcard[data-stage=curiosity] .node,.qcard[data-stage=investigation] .node{background:var(--amber);animation-name:pulseA}
+@keyframes pulse{0%{box-shadow:0 0 0 0 #63e5ae88}70%{box-shadow:0 0 0 12px #63e5ae00}100%{box-shadow:0 0 0 0 #63e5ae00}}
+@keyframes pulseA{0%{box-shadow:0 0 0 0 #f2c46d88}70%{box-shadow:0 0 0 12px #f2c46d00}100%{box-shadow:0 0 0 0 #f2c46d00}}
+.badge{display:inline-block;font-size:11px;font-weight:700;letter-spacing:.08em;border-radius:6px;padding:2px 7px;margin-right:8px;vertical-align:2px}
+.badge.live{background:#123f2e;color:var(--green);border:1px solid #2f8f67}.badge.ill{background:#2b2240;color:#cbb8ff;border:1px dashed #a58bff}
+.qhead{display:flex;gap:10px;align-items:flex-start;justify-content:space-between}
+.qhead button{flex:none;background:#2d2441;color:#fff;border:1px solid #6c568e;border-radius:8px;padding:6px 10px;cursor:pointer;font-size:13px}
+.q{font-size:17px;font-weight:600;margin:4px 0 8px}
+.meta{font-size:12px;color:var(--mute)}
+.track{display:flex;flex-wrap:wrap;gap:4px;margin:8px 0;padding:0;list-style:none}
+.track li{font-size:11.5px;padding:3px 8px;border-radius:999px;border:1px solid #3b3051;color:#857b9c}
+.track li.on{border-color:#2f8f67;color:var(--green);background:#11281f}
+.track li.cur{background:#1d4d39;color:#d9ffef;animation:stagePulse 3.2s ease-in-out infinite}
+.track.example li{border-style:dashed}
+@keyframes stagePulse{0%,100%{box-shadow:0 0 0 0 #63e5ae00;transform:scale(1)}50%{box-shadow:0 0 12px 2px #63e5ae66;transform:scale(1.04)}}
+.tagline{font-size:17px;color:var(--txt);margin:4px 0 2px}.identity{margin:2px 0 10px;color:var(--green);font-size:15px;letter-spacing:.02em}
+.cat{margin:18px 0}.cat-h{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin:22px 0 4px}.cat-h h3,.cat summary h3{display:inline;font-size:18px}
+details.cat>summary{cursor:pointer;list-style:revert;padding:6px 0}.cat .blurb{margin:0 0 6px;font-size:14px;color:var(--mute)}
+.empty{color:var(--mute);font-style:italic;margin:6px 0}.cgtag{display:inline-block;font-size:11px;border:1px solid #3b6b58;border-radius:999px;padding:1px 8px;margin-left:6px;color:#9be9c8;text-decoration:none}
+.note{margin:6px 0;font-size:13.5px;color:var(--amber)}
+.strip{margin:6px 0 14px}.strip h2{font-size:17px;margin:0 0 8px}.flow{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;list-style:none;margin:0;padding:0}
+.flow li{position:relative;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 12px;font-size:13.5px}.flow li b{display:block;color:var(--green);margin-bottom:2px}.flow li span{color:var(--mute)}
+.flow li:not(:last-child)::after{content:"\2192";position:absolute;right:-9px;top:50%;transform:translateY(-50%);color:#8d80ad;background:var(--bg);font-size:14px}
+.assets{grid-column:1/-1;border-top:1px solid #2c2440;padding-top:8px}.assets h4{margin:4px 0 6px;font-size:15px}
+.asset{border:1px solid #3b3051;border-radius:10px;padding:8px 10px;margin:8px 0;background:#151124}.asset-h{margin-bottom:4px}
+.arow{display:grid;grid-template-columns:150px minmax(0,1fr);gap:8px;font-size:13.5px;margin:3px 0}.arow .k{color:#d8cff0;font-weight:600}
+.tag{display:inline-block;font-size:10.5px;border:1px solid #6c568e;border-radius:5px;padding:0 6px;margin-left:8px;color:#cbb8ff}.tag.rm{border-style:dashed}.tag.ph{border-color:#2f8f67;color:var(--green)}
+.cgtag.sol{border-color:#806a2f;color:var(--amber)}
+details.tier-control>summary{cursor:pointer;padding:6px 0}.cat.tier-control{opacity:.92}
+
+.status{font-weight:600;color:#e9e2ff}
+.body{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:18px;margin-top:10px}
+.qcard.collapsed .body{display:none}
+.srcs{position:relative;display:flex;flex-direction:column;gap:8px}
+.src{position:relative;z-index:1;background:#151124;border:1px solid #3b3051;border-radius:10px;padding:7px 10px;font-size:13px}
+.src .t{font-size:11px;letter-spacing:.06em;color:var(--mute);text-transform:uppercase}
+.wires{position:absolute;left:0;top:0;width:100%;height:100%;pointer-events:none;z-index:0}
+.wires path{fill:none;stroke:#63e5ae;stroke-opacity:.45;stroke-width:1.4;stroke-dasharray:4 6;animation:flow 3s linear infinite}
+.qcard.example .wires path{stroke:#a58bff;stroke-opacity:.35;animation:none}
+@keyframes flow{to{stroke-dashoffset:-40}}
+.kv{margin:6px 0;font-size:14px}.kv b{color:#d8cff0;font-weight:600}
+.clocks{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0}.clock{font-size:12.5px;border:1px solid #3b3051;border-radius:8px;padding:3px 8px}
+.clock.open{border-color:#806a2f;color:var(--amber)}.clock.closed{color:#9a90b2}
+ul.ev{margin:6px 0;padding-left:18px;font-size:14px}
+/* ---------- pipeline */
+.pipe{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:22px;position:relative;margin:10px 0}
+.pnode{position:relative;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px;font-size:13.5px}
+.pnode h3{font-size:15px;margin-bottom:6px;color:var(--green)}.pnode .n{font-size:22px;font-weight:700}
+.pnode:not(:last-child)::after{content:"";position:absolute;right:-22px;top:50%;width:22px;height:2px;background:linear-gradient(90deg,#63e5ae 0 30%,transparent 30% 60%,#63e5ae 60%);background-size:12px 2px;animation:slide 1.2s linear infinite}
+@keyframes slide{to{background-position:12px 0}}
+table{width:100%;border-collapse:collapse;font-size:13.5px}th,td{text-align:left;padding:7px 6px;border-bottom:1px solid #2c2440;vertical-align:top}th{color:var(--mute);font-weight:600}
+.scroll{overflow-x:auto}.mono{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12.5px}
+ol.steps{padding-left:20px}ol.steps li{margin:8px 0}
+footer{margin:34px 0 10px;color:var(--mute);font-size:14px;border-top:1px solid #2c2440;padding-top:14px}
+@media(max-width:860px){.flow{grid-template-columns:1fr}.flow li:not(:last-child)::after{content:"\2193";right:50%;top:auto;bottom:-12px;transform:translateX(50%)}.arow{grid-template-columns:1fr;gap:0}header p.mute{font-size:14px}header nav{flex-wrap:nowrap;overflow-x:auto;white-space:nowrap;padding-bottom:4px}.notice{font-size:14px}.qcard{padding:12px 12px 12px 40px}.qcard .node{left:12px}.q{font-size:16px}.qhead .meta{display:block;margin-top:4px}.body{grid-template-columns:1fr}.pipe{grid-template-columns:1fr;gap:16px}.pnode:not(:last-child)::after{right:auto;left:50%;top:auto;bottom:-16px;width:2px;height:16px;background:linear-gradient(180deg,#63e5ae 0 30%,transparent 30% 60%,#63e5ae 60%);background-size:2px 12px}main{padding:16px}}
+@media(prefers-reduced-motion:reduce){.track li.cur{animation:none!important;transform:none!important;box-shadow:0 0 0 1px #63e5ae}*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+<main>
+<header><div class="kicker">SOL PING · UNDER THE HOOD</div><h1>Inside Phoenix</h1>
+<p class="tagline">A home-built AI agent that asks its own questions of CoinGecko data.</p>
+<p class="identity"><strong>Ping notices. Echo measures. Phoenix learns.</strong></p>
+<p class="mute">The questions the engine is asking right now, built only from its own database rows. Every number links to where it came from and when it was fetched.</p>
+<p id="status" role="status">Waiting for live data.</p>
+<nav><a href="./">← Back to the main page</a><a href="#lessons">Lessons</a><a href="#pipeline">Pipeline</a><a href="#feeds">CoinGecko feeds</a><a href="#solana">Solana tokens</a><a href="#example">Worked example</a><a href="https://www.coingecko.com">Data: CoinGecko</a></nav></header>
+<section class="strip" aria-label="How Phoenix uses CoinGecko and Solana data"><h2>How Phoenix uses CoinGecko + Solana</h2>
+<ol class="flow"><li><b>Data in</b><span>CoinGecko prices and categories, Solana pools from GeckoTerminal, plus Polymarket odds and institutional news</span></li>
+<li><b>Question</b><span>Ping notices a move; Phoenix turns it into a plain question</span></li>
+<li><b>Linked assets</b><span>The coins the move could affect, with the reason for each</span></li>
+<li><b>Echo measured</b><span>Price change from an event-time snapshot, measured only from stored data</span></li></ol></section>
+<div id="shadow" class="notice" hidden></div>
+<section class="brain" aria-labelledby="brain-h"><h2 id="brain-h">Questions Phoenix is asking</h2>
+<p class="mute">Each card shows its lifecycle: Curiosity → Investigation → Hypothesis → Prediction → Outcome → Lesson. A stage lights up only when the engine has a row for it.</p>
+<div id="live"></div>
+<section id="lessons" aria-labelledby="lessons-h" hidden><h2 id="lessons-h">Lessons learned</h2><div id="lessons-box"></div></section>
+<div id="ill"></div></section>
+<section id="pipeline"><h2>Live pipeline</h2><div class="pipe" id="pipe"></div></section>
+<section id="feeds"><h2>CoinGecko feeds</h2><p class="mute">Endpoint types only. The API key stays on the server; no URLs or parameters are published.</p><div class="scroll"><table id="feedtable"></table></div></section>
+<section id="solana"><h2>Solana tokens <span id="tokcount" class="count"></span></h2><p class="mute">Several registry entries can point at the same Solana mint, so the headline counts distinct mints. Pool liquidity and volume are shown exactly as stored in the GeckoTerminal payload; the kit does not check them.</p><div class="scroll"><table id="toktable"></table></div><div id="pools"></div></section>
+<section id="example"><h2>One example, end to end</h2><div id="worked"></div></section>
+<footer><a href="https://www.coingecko.com">Data: CoinGecko</a> · Solana pool data via GeckoTerminal (CoinGecko). Polymarket and institutional news are separate inputs. Experimental, read-only; potential exposure is not a forecast. <a href="./">Main page</a></footer>
+</main><script src="engine.js"></script></html>
