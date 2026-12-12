@@ -9,3 +9,6 @@ Human and AI-assisted contributions are welcome. Read [AI_POLICY.md](AI_POLICY.m
 5. Await human maintainer review; address feedback before merging.
 
 Do not include credentials or private data. Report vulnerabilities privately using the repository security policy where available. Contributions must respect applicable licensing and third-party rights; these guidelines do not grant additional rights.
+
+## AI contribution rules
+The [AI contribution policy](AI_POLICY.md) governs all AI-assisted contributions. Contributors must disclose material AI use in the pull request template, understand their changes, verify generated output and obtain human review before merging. Questions and exceptions must be raised with @adhdatom-max before proceeding.
