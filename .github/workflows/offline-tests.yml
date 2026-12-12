@@ -1,0 +1,21 @@
+name: Offline collector tests
+on:
+  push:
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  offline-tests:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Run offline self-tests
+        working-directory: collectors
+        run: |
+          python3 market_context.py --self-test
+          python3 dex_context.py --self-test
+          python3 history_v5.py --self-test
