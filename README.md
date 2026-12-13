@@ -9,6 +9,7 @@ Ping detects change. Echo measures the response. Phoenix learns the relationship
 Sol Ping runs on our own hardware at home, not in a big cloud. Its brain is called **Phoenix**. Phoenix runs at home on a 2013 Mac Pro "trashcan" (its two AMD FirePro D700 GPUs are nicknamed the Firebirds, hence the name Phoenix).
 
 - **Live site:** https://ping.solplenum.vip/
+- **Demo video:** https://youtu.be/IqM3AFIP9ms
 - **Inside Phoenix (the questions it is asking):** https://ping.solplenum.vip/engine.html
 - **Public data:** https://ping.solplenum.vip/data.json
 - **Code:** https://github.com/adhdatom-max/solping
