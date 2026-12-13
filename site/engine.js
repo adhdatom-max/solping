@@ -334,7 +334,7 @@ if (typeof document !== 'undefined') (function () {
   }
   async function load() {
     try {
-      var r = await fetch('data.json', {cache: 'no-store'});
+      var r = await fetch('data.json', {cache:'no-store',signal:typeof AbortSignal!=='undefined' && AbortSignal.timeout ? AbortSignal.timeout(25000) : undefined});
       if (!r.ok) throw Error('http');
       data = await r.json();
       var g = Date.parse(data.generated);
@@ -345,5 +345,13 @@ if (typeof document !== 'undefined') (function () {
     }
   }
   var rt; window.addEventListener('resize', function () { clearTimeout(rt); rt = setTimeout(redraw, 150); });
-  load(); setInterval(load, 300000); setInterval(tick, 30000);
+  let refreshPending=false;
+async function refreshVisible(){
+ if(document.hidden || refreshPending) return;
+ refreshPending=true;
+ try {await load()} finally {refreshPending=false}
+}
+document.addEventListener('visibilitychange',refreshVisible);
+setInterval(refreshVisible,300000);
+refreshVisible(); setInterval(tick, 30000);
 })();
