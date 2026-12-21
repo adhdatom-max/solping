@@ -31,10 +31,10 @@ Contributors must disclose material AI assistance in every affected pull request
 Human contributors are responsible for all AI-generated code and content. Contributors must understand and be able to explain every submitted change. Human review is required before merging AI-generated contributions; agents must not approve or merge their own submissions.
 
 ## Validation and security-sensitive changes
-AI-generated output must be verified against source evidence and relevant tests. Contributors must run applicable build and test commands and report failures. Security-sensitive changes require explicit maintainer approval and additional review, including authentication, secrets, data publication and permissions.
+Before submission, a human contributor must verify all AI-generated output against source evidence and relevant tests. Contributors must run applicable build and test commands and report failures. Security-sensitive changes require explicit maintainer approval and additional review, including authentication, secrets, data publication and permissions.
 
 ## Allowed AI use and scope boundaries
 AI use is allowed for code, tests, documentation, research and debugging within the approved task scope. Autonomous agents may prepare changes and draft pull requests only with human authorization. Stop and ask before expanding scope, modifying production, accessing private data or performing irreversible actions. Unsolicited bulk AI contributions, automated spam and repetitive low-quality submissions are prohibited.
 
 ## Policy ownership, maintenance and exceptions
-Policy owner: @adhdatom-max. Policy version 1.1, updated 2026-12-12. The maintainer should review this policy when tooling or project risks change and at least annually. Raise non-sensitive questions or exception requests through a GitHub issue before proceeding. Exceptions require explicit maintainer approval. Report sensitive concerns privately; see SECURITY.md.
+Policy owner: @adhdatom-max. Policy version 1.2, updated 2026-12-21. The maintainer should review this policy when tooling or project risks change and at least annually. Raise non-sensitive questions or exception requests through a GitHub issue before proceeding. Exceptions require explicit maintainer approval. Report sensitive concerns privately; see SECURITY.md.
